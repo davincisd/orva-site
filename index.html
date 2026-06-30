@@ -137,11 +137,11 @@
     .card{background:var(--card);border-radius:var(--r);padding:30px 28px;box-shadow:var(--sh-sm);
       transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
     .card:hover{transform:translateY(-6px);box-shadow:var(--sh)}
-    .card .ico{width:50px;height:50px;border-radius:14px;background:rgba(158,131,90,.15);color:var(--tan);display:grid;place-items:center;margin-bottom:20px}
-    .card .ico svg{width:25px;height:25px}
+    .card .ico{color:var(--ink);margin-bottom:16px;line-height:0}
+    .card .ico svg{width:30px;height:30px}
     .card h3{font-size:23px;margin-bottom:9px}
     .card p{color:var(--muted);font-size:15.5px}
-    .feature-lg .ico{background:var(--ink);color:var(--cream)}
+    .feature-lg .ico{color:var(--tan)}
 
     /* ── Dark highlight band ───────────────────────────────────────────────── */
     .band{background:var(--ink-2);color:var(--cream);border-radius:clamp(26px,4vw,40px);
@@ -155,11 +155,17 @@
     .band-modes{display:flex;flex-direction:column;gap:12px;margin-top:8px}
     .mode{background:rgba(229,222,209,.07);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px;transition:background var(--t)}
     .mode:hover{background:rgba(229,222,209,.12)}
-    .mode .mi{width:40px;height:40px;border-radius:11px;background:rgba(229,222,209,.1);display:grid;place-items:center;color:var(--cream);flex-shrink:0}
+    .mode{padding:14px 18px}
+    .mode .mi{display:grid;place-items:center;color:var(--cream);flex-shrink:0;line-height:0}
+    .mode .mi svg{width:26px;height:26px}
     .mode b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--cream)}
     .mode span{display:block;font-size:13.5px;color:rgba(229,222,209,.6)}
 
     /* ── Pricing ───────────────────────────────────────────────────────────── */
+    .bill-wrap{text-align:center;margin-bottom:36px}
+    .bill-toggle{display:inline-flex;background:rgba(53,52,46,.07);border-radius:999px;padding:4px;font-family:var(--display)}
+    .bill-toggle button{border:none;background:transparent;cursor:pointer;color:var(--muted);padding:10px 22px;border-radius:999px;font-family:inherit;font-size:14.5px;transition:color var(--t),background var(--t);-webkit-tap-highlight-color:transparent}
+    .bill-toggle button.on{background:var(--ink);color:var(--cream)}
     .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:880px;margin-inline:auto}
     .price{background:var(--card);border-radius:26px;padding:38px 34px;box-shadow:var(--sh-sm);position:relative;transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
     .price:hover{transform:translateY(-5px);box-shadow:var(--sh)}
@@ -195,12 +201,14 @@
     .dl::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 50% -20%,rgba(201,161,74,.22),transparent 60%);pointer-events:none}
     .dl h2{color:var(--cream);font-size:clamp(30px,4.6vw,48px);position:relative}
     .dl p{color:rgba(229,222,209,.74);font-size:18px;margin-top:16px;max-width:48ch;margin-inline:auto;position:relative}
-    .platforms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;position:relative}
-    .plat{display:inline-flex;align-items:center;gap:10px;background:rgba(229,222,209,.1);color:var(--cream);padding:13px 22px;border-radius:14px;font-size:15px;transition:background var(--t),transform var(--t) var(--ease)}
-    .plat:hover{background:rgba(229,222,209,.18);transform:translateY(-3px)}
-    .plat.soon{opacity:.62;cursor:default}
-    .plat.soon:hover{transform:none;background:rgba(229,222,209,.1)}
-    .plat small{font-size:11px;opacity:.7;display:block;line-height:1}
+    .platforms{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:center;margin-top:40px;position:relative}
+    .plat{display:flex;flex-direction:column;align-items:center;gap:11px;color:var(--cream);min-width:104px;transition:transform var(--t) var(--ease),opacity var(--t)}
+    .plat svg{width:32px;height:32px}
+    .plat .pl{font-family:var(--display);font-size:17px}
+    .plat .ps{font-size:11.5px;color:rgba(229,222,209,.55);letter-spacing:.03em}
+    .plat:hover{transform:translateY(-4px)}
+    .plat.soon{opacity:.6;cursor:default}
+    .plat.soon:hover{transform:none}
     .wait{display:flex;gap:10px;max-width:440px;margin:30px auto 0;position:relative;flex-wrap:wrap;justify-content:center}
     .wait input{flex:1;min-width:200px;background:rgba(229,222,209,.1);border:none;border-radius:14px;padding:15px 18px;color:var(--cream);font-family:var(--body);font-size:15px;outline:none;transition:background var(--t)}
     .wait input::placeholder{color:rgba(229,222,209,.5)}
@@ -367,6 +375,11 @@
         <h2 data-i18n="price.title">Free forever. Sync when you want it.</h2>
         <p data-i18n="price.sub" style="margin-inline:auto">Every local feature is free, for good. Add an optional plan only if you want sync, backup, and social.</p>
       </div>
+      <div class="bill-wrap reveal"><div class="bill-toggle" id="billToggle">
+        <button data-bill="monthly" class="on" data-i18n="price.bill.m">Monthly</button>
+        <button data-bill="yearly" data-i18n="price.bill.y">Yearly</button>
+        <button data-bill="lifetime" data-i18n="price.bill.l">Lifetime</button>
+      </div></div>
       <div class="price-grid">
         <div class="price reveal">
           <div class="pname" data-i18n="price.free.name">Free</div>
@@ -381,10 +394,10 @@
           <a href="#download" class="btn btn-primary" data-i18n="price.free.cta">Download free</a>
         </div>
         <div class="price feat reveal d1">
-          <span class="badge" data-i18n="price.plus.badge">Optional</span>
+          <span class="badge" data-i18n="price.plus.badge">Most popular</span>
           <div class="pname" data-i18n="price.plus.name">Orva Plus</div>
-          <div class="pamt">$5<small data-i18n="price.plus.per"> / month</small></div>
-          <div class="pnote" data-i18n="price.plus.note">or $50 / year · $100 lifetime</div>
+          <div class="pamt"><span id="plusAmt">$5</span><small id="plusPer"> / month</small></div>
+          <div class="pnote" id="plusNote">Billed monthly · cancel anytime</div>
           <ul class="plist">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.plus.1">Everything in Free</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.plus.2">End-to-end encrypted sync across devices</span></li>
@@ -412,11 +425,21 @@
           <h2 data-i18n="dl.title">Make a calmer space for your mind.</h2>
           <p data-i18n="dl.sub">Orva is available on desktop today, with iOS and Android on the way. Download it, or join the waitlist for mobile.</p>
           <div class="platforms">
-            <a class="plat" href="https://github.com/davincisd/orva-app/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.3z"/></svg><span data-i18n="dl.win">Windows</span></a>
-            <a class="plat" href="https://github.com/davincisd/orva-app/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/></svg><span data-i18n="dl.mac">macOS</span></a>
-            <a class="plat" href="https://github.com/davincisd/orva-app/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg><span data-i18n="dl.linux">Linux</span></a>
-            <span class="plat soon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="2" width="12" height="20" rx="3"/></svg><span data-i18n="dl.ios">iOS<small data-i18n="dl.soon">soon</small></span></span>
-            <span class="plat soon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="2" width="12" height="20" rx="3"/></svg><span data-i18n="dl.android">Android<small data-i18n="dl.soon">soon</small></span></span>
+            <a class="plat" href="https://github.com/davincisd/orva-app/releases" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span class="pl" data-i18n="dl.desktop">Desktop</span>
+              <span class="ps" data-i18n="dl.desktopSub">Windows · macOS · Linux</span>
+            </a>
+            <span class="plat soon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+              <span class="pl" data-i18n="dl.android">Android</span>
+              <span class="ps" data-i18n="dl.soon">Coming soon</span>
+            </span>
+            <span class="plat soon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/></svg>
+              <span class="pl" data-i18n="dl.ios">iOS</span>
+              <span class="ps" data-i18n="dl.soon">Coming soon</span>
+            </span>
           </div>
           <form class="wait" id="waitForm">
             <input type="email" required id="waitEmail" placeholder="you@example.com" data-i18n-attr="placeholder|dl.placeholder" />
@@ -466,10 +489,11 @@
         "read.m1t":"Fold (طيّ)","read.m1d":"A realistic page-curl in real time.","read.m2t":"Slide","read.m2d":"A smooth, finger-following swipe.","read.m3t":"Scroll","read.m3d":"Continuous vertical reading.",
         "price.eyebrow":"Simple & fair","price.title":"Free forever. Sync when you want it.","price.sub":"Every local feature is free, for good. Add an optional plan only if you want sync, backup, and social.",
         "price.free.name":"Free","price.free.note":"Everything, on your device.","price.free.1":"Notes, library, tasks, calendar, canvas & focus","price.free.2":"The full EPUB & PDF reader with page-curl","price.free.3":"Streaks, tiers & the activity heatmap","price.free.4":"Fully bilingual (Arabic & English), offline","price.free.cta":"Download free",
-        "price.plus.badge":"Optional","price.plus.name":"Orva Plus","price.plus.per":" / month","price.plus.note":"or $50 / year · $100 lifetime","price.plus.1":"Everything in Free","price.plus.2":"End-to-end encrypted sync across devices","price.plus.3":"Automatic cloud backup","price.plus.4":"Sharing, social & early features","price.plus.cta":"Join the waitlist",
+        "price.plus.badge":"Most popular","price.plus.name":"Orva Plus","price.plus.1":"Everything in Free","price.plus.2":"End-to-end encrypted sync across devices","price.plus.3":"Automatic cloud backup","price.plus.4":"Sharing, social & early features","price.plus.cta":"Join the waitlist",
         "faq.eyebrow":"Good to know","faq.title":"Questions, answered.",
         "dl.title":"Make a calmer space for your mind.","dl.sub":"Orva is available on desktop today, with iOS and Android on the way. Download it, or join the waitlist for mobile.",
-        "dl.win":"Windows","dl.mac":"macOS","dl.linux":"Linux","dl.ios":"iOS","dl.android":"Android","dl.soon":"soon","dl.placeholder":"you@example.com","dl.notify":"Notify me",
+        "dl.desktop":"Desktop","dl.desktopSub":"Windows · macOS · Linux","dl.android":"Android","dl.ios":"iOS","dl.soon":"Coming soon","dl.placeholder":"you@example.com","dl.notify":"Notify me",
+        "price.bill.m":"Monthly","price.bill.y":"Yearly","price.bill.l":"Lifetime",
         "foot.copy":"© 2026 Orva · Your calm space for books, notes, and days · Made for the Arabic world."
       },
       ar:{
@@ -491,10 +515,11 @@
         "read.m1t":"طيّ","read.m1d":"طيُّ صفحاتٍ واقعيٌّ لحظيّ.","read.m2t":"انزلاق","read.m2d":"سحبٌ سلسٌ يتبع إصبعك.","read.m3t":"تمرير","read.m3d":"قراءةٌ رأسيّةٌ متّصلة.",
         "price.eyebrow":"بسيطٌ وعادل","price.title":"مجّانيٌّ للأبد. والمزامنة حين تشاء.","price.sub":"كلُّ ميزةٍ محلّيّةٍ مجّانيّة، إلى الأبد. أضِف خطّةً اختياريّةً فقط إن أردت المزامنة والنسخ الاحتياطيّ والمشاركة.",
         "price.free.name":"مجّاني","price.free.note":"كلُّ شيء، على جهازك.","price.free.1":"ملاحظات ومكتبة ومهام وتقويم ولوحة وتركيز","price.free.2":"قارئ EPUB وPDF الكامل مع طيّ الصفحات","price.free.3":"السلاسل والمستويات وخريطة النشاط","price.free.4":"ثنائيٌّ بالكامل (عربي وإنجليزي)، دون اتصال","price.free.cta":"حمّله مجّانًا",
-        "price.plus.badge":"اختياري","price.plus.name":"أورفا بلَس","price.plus.per":" / شهريًّا","price.plus.note":"أو ٥٠$ سنويًّا · ١٠٠$ مدى الحياة","price.plus.1":"كلُّ ما في المجّاني","price.plus.2":"مزامنةٌ مشفّرةٌ طرفًا لطرف عبر أجهزتك","price.plus.3":"نسخٌ احتياطيٌّ سحابيٌّ تلقائيّ","price.plus.4":"مشاركةٌ وتواصلٌ ومزايا مبكّرة","price.plus.cta":"انضمّ لقائمة الانتظار",
+        "price.plus.badge":"الأكثر شيوعًا","price.plus.name":"أورفا بلَس","price.plus.1":"كلُّ ما في المجّاني","price.plus.2":"مزامنةٌ مشفّرةٌ طرفًا لطرف عبر أجهزتك","price.plus.3":"نسخٌ احتياطيٌّ سحابيٌّ تلقائيّ","price.plus.4":"مشاركةٌ وتواصلٌ ومزايا مبكّرة","price.plus.cta":"انضمّ لقائمة الانتظار",
         "faq.eyebrow":"معلوماتٌ مفيدة","faq.title":"أسئلةٌ، أُجيبت.",
         "dl.title":"اصنَع مساحةً أهدأ لذهنك.","dl.sub":"أورفا متاحٌ على الحاسوب اليوم، وiOS وAndroid في الطريق. حمّله، أو انضمّ لقائمة انتظار النسخة المحمولة.",
-        "dl.win":"ويندوز","dl.mac":"ماك","dl.linux":"لينكس","dl.ios":"آي‌أو‌إس","dl.android":"أندرويد","dl.soon":"قريبًا","dl.placeholder":"you@example.com","dl.notify":"أبلِغني",
+        "dl.desktop":"الحاسوب","dl.desktopSub":"ويندوز · ماك · لينكس","dl.android":"أندرويد","dl.ios":"آي أو إس","dl.soon":"قريبًا","dl.placeholder":"you@example.com","dl.notify":"أبلِغني",
+        "price.bill.m":"شهريّ","price.bill.y":"سنويّ","price.bill.l":"مدى الحياة",
         "foot.copy":"© ٢٠٢٦ أورفا · مساحتك الهادئة للكتب والملاحظات والأيّام · صُنع للعالم العربيّ."
       }
     };
@@ -505,7 +530,7 @@
         ["Which platforms are supported?","Desktop today — Windows, macOS, and Linux. Native iOS and Android apps are in active development."],
         ["When is the mobile app out?","Soon. The mobile app is well underway — join the waitlist and you'll be the first to know when it ships."],
         ["How does sync work?","Sync is optional and part of Orva Plus. It's end-to-end encrypted, and your local data always stays the source of truth — so you stay in control."],
-        ["Does it support Arabic?","Arabic-first. Orva is fully right-to-left with elegant Arabic typography (29LT Makina + IBM Plex Sans Arabic), and works just as beautifully in English."]
+        ["Does it support Arabic?","Arabic-first. Orva is fully right-to-left with elegant Arabic typography, and works just as beautifully in English."]
       ],
       ar:[
         ["هل أورفا مجّانيّ فعلًا؟","نعم — إلى الأبد. كلُّ ميزةٍ محلّيّةٍ مجّانيّةٌ دون أيِّ حساب. واشتراك «أورفا بلَس» الاختياريّ يضيف فقط المزامنة والنسخ الاحتياطيّ والمشاركة لمن يرغب بها."],
@@ -513,9 +538,16 @@
         ["ما المنصّات المدعومة؟","الحاسوب اليوم — ويندوز وماك ولينكس. وتطبيقا iOS وAndroid قيد التطوير النشِط."],
         ["متى يصدر تطبيق الهاتف؟","قريبًا. تطبيق الهاتف في مرحلةٍ متقدّمة — انضمّ لقائمة الانتظار لتكون أوّل من يعرف عند الإطلاق."],
         ["كيف تعمل المزامنة؟","المزامنة اختياريّةٌ وجزءٌ من «أورفا بلَس». إنها مشفّرةٌ طرفًا لطرف، وتبقى بياناتك المحلّيّة هي المصدر الموثوق دائمًا — فتبقى أنت المتحكّم."],
-        ["هل يدعم العربية؟","العربيّة أوّلاً. أورفا من اليمين إلى اليسار بالكامل بطباعةٍ عربيّةٍ أنيقة (29LT Makina + IBM Plex Sans Arabic)، ويعمل بالأناقة ذاتها بالإنجليزيّة."]
+        ["هل يدعم العربية؟","العربيّة أوّلاً. أورفا من اليمين إلى اليسار بالكامل بطباعةٍ عربيّةٍ أنيقة، ويعمل بالأناقة ذاتها بالإنجليزيّة."]
       ]
     };
+
+    const BILL={
+      en:{monthly:["$5"," / month","Billed monthly · cancel anytime"],yearly:["$50"," / year","Save 17% · billed yearly"],lifetime:["$100"," once","Pay once · yours forever"]},
+      ar:{monthly:["٥$"," شهريًّا","يُدفع شهريًّا · ألغِ متى شئت"],yearly:["٥٠$"," سنويًّا","وفّر ١٧٪ · يُدفع سنويًّا"],lifetime:["١٠٠$"," مرّة","ادفع مرّةً · ملكُك للأبد"]}
+    };
+    let bill="monthly";
+    function updatePlus(){const b=(BILL[lang]||BILL.en)[bill];const a=document.getElementById("plusAmt"),p=document.getElementById("plusPer"),n=document.getElementById("plusNote");if(a&&b){a.textContent=b[0];p.textContent=b[1];n.textContent=b[2];}}
 
     let lang = localStorage.getItem("orva_lang") || ((navigator.language||"").startsWith("ar") ? "ar" : "en");
 
@@ -524,7 +556,7 @@
       document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.getAttribute("data-i18n"); if(dict[k]!=null) el.textContent=dict[k]; });
       document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const k=el.getAttribute("data-i18n-html"); if(dict[k]!=null) el.innerHTML=dict[k]; });
       document.querySelectorAll("[data-i18n-attr]").forEach(el=>{ const [attr,k]=el.getAttribute("data-i18n-attr").split("|"); if(dict[k]!=null) el.setAttribute(attr,dict[k]); });
-      buildFaq();
+      buildFaq(); updatePlus();
     }
     function setLang(l){
       lang=l; localStorage.setItem("orva_lang",l);
@@ -560,6 +592,14 @@
 
     /* mock heatmap */
     (function(){const h=document.getElementById("scrHeat");if(!h)return;const lv=[.07,.07,.3,.5,.75,1];for(let i=0;i<5*12;i++){const c=document.createElement("i");const a=lv[Math.floor(Math.random()*lv.length)];c.style.background="rgba(53,52,46,"+a+")";h.appendChild(c);} })();
+
+    /* pricing billing toggle */
+    document.getElementById("billToggle").addEventListener("click",function(e){
+      const btn=e.target.closest("button"); if(!btn) return;
+      bill=btn.dataset.bill;
+      this.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===btn));
+      updatePlus();
+    });
 
     /* waitlist (placeholder → mailto; wire to a real backend later) */
     document.getElementById("waitForm").addEventListener("submit",function(e){
