@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Orva — a calm home for everything you read and write</title>
+  <meta name="description" content="Orva is a local-first productivity and reading suite — books, notes, tasks, and ideas in one quiet, paper-warm space. Private, offline, and beautiful in Arabic and English." />
+  <meta name="theme-color" content="#F4EBD8" />
+  <meta property="og:title" content="Orva — calm, local-first, bilingual" />
+  <meta property="og:description" content="Books, notes, tasks, and reading in one quiet, paper-warm space. Yours, offline, forever." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2335342E'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23E5DED1' font-family='Georgia,serif'%3EO%3C/text%3E%3C/svg%3E" />
+  <style>
+    /* ── Fonts (self-hosted, the app's actual faces) ───────────────────────── */
+    @font-face { font-family:"Makina"; src:url("fonts/Makina-Light.woff2") format("woff2"); font-weight:300 700; font-display:swap; }
+    @font-face { font-family:"Plex"; src:url("fonts/PlexLat-400.woff2") format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2190-21FF,U+2212; }
+    @font-face { font-family:"Plex"; src:url("fonts/PlexLat-500.woff2") format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2190-21FF,U+2212; }
+    @font-face { font-family:"Plex"; src:url("fonts/PlexLat-700.woff2") format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2190-21FF,U+2212; }
+    @font-face { font-family:"Plex"; src:url("fonts/PlexAr-400.woff2") format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF; }
+    @font-face { font-family:"Plex"; src:url("fonts/PlexAr-500.woff2") format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF; }
+    @font-face { font-family:"Plex"; src:url("fonts/PlexAr-700.woff2") format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200F,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF; }
+
+    /* ── Kraft design tokens (extracted from the app) ──────────────────────── */
+    :root{
+      --paper:#F4EBD8; --paper-2:#EEE2C9; --cream:#E5DED1; --card:#FAF7F0;
+      --ink:#35342E; --ink-2:#2A2820; --ink-deep:#11120D;
+      --tan:#9E835A; --olive:#565449; --soft:#D8CFBC; --gold:#C9A14A;
+      --muted:rgba(53,52,46,.58); --faint:rgba(53,52,46,.40); --hair:rgba(53,52,46,.10);
+      --sh-sm:0 6px 18px rgba(45,33,14,.10);
+      --sh:0 18px 44px rgba(45,33,14,.16), 0 4px 12px rgba(45,33,14,.08);
+      --sh-lg:0 36px 80px rgba(30,22,8,.26), 0 8px 22px rgba(30,22,8,.12);
+      --ease:cubic-bezier(.22,1,.36,1); --t:.35s; --r:22px; --maxw:1140px;
+      --display:"Makina","Plex",Georgia,serif; --body:"Plex",system-ui,-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--body); color:var(--ink); background:var(--paper);
+      line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      overflow-x:hidden; position:relative; letter-spacing:.005em;
+    }
+    /* subtle kraft-paper grain + warm vignette */
+    body::before{
+      content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+      background:
+        radial-gradient(120% 80% at 50% -10%, rgba(255,251,240,.7), transparent 60%),
+        radial-gradient(90% 60% at 100% 110%, rgba(158,131,90,.10), transparent 60%);
+    }
+    body::after{
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.05;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%}
+    ::selection{background:var(--tan);color:#fff}
+
+    h1,h2,h3,.display{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-height:1.08;color:var(--ink-2)}
+    .container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px}
+    .eyebrow{font-family:var(--body);font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tan)}
+    [dir=rtl] .eyebrow{letter-spacing:.04em}
+    .muted{color:var(--muted)}
+    section{padding:clamp(64px,9vw,118px) 0;position:relative}
+
+    /* ── Buttons / pills ───────────────────────────────────────────────────── */
+    .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:16px;
+      padding:14px 26px;border-radius:999px;border:none;cursor:pointer;transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),background var(--t) var(--ease),color var(--t) var(--ease);
+      white-space:nowrap;-webkit-tap-highlight-color:transparent}
+    .btn svg{width:18px;height:18px}
+    .btn-primary{background:var(--ink);color:var(--cream);box-shadow:var(--sh-sm)}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+    .btn-tan{background:var(--tan);color:#fff;box-shadow:var(--sh-sm)}
+    .btn-tan:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+    .btn-ghost{background:rgba(53,52,46,.06);color:var(--ink)}
+    .btn-ghost:hover{background:rgba(53,52,46,.11);transform:translateY(-2px)}
+    .btn-sm{padding:10px 18px;font-size:14px}
+    .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink);
+      background:rgba(158,131,90,.14);padding:6px 13px;border-radius:999px}
+
+    /* ── Header / nav ──────────────────────────────────────────────────────── */
+    header.nav{position:sticky;top:0;z-index:50;transition:background var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+    header.nav.scrolled{background:rgba(244,235,216,.72);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 1px 0 var(--hair)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-size:23px;color:var(--ink-2);letter-spacing:.01em}
+    .brand .mark{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-size:19px;box-shadow:var(--sh-sm)}
+    .nav-links{display:flex;align-items:center;gap:30px}
+    .nav-links a{font-size:15px;color:var(--ink);font-weight:500;opacity:.82;transition:opacity var(--t)}
+    .nav-links a:hover{opacity:1}
+    .nav-right{display:flex;align-items:center;gap:14px}
+    .lang{display:inline-flex;background:rgba(53,52,46,.08);border-radius:999px;padding:3px;font-family:var(--display);font-size:13.5px}
+    .lang button{border:none;background:transparent;cursor:pointer;color:var(--muted);padding:6px 13px;border-radius:999px;transition:color var(--t),background var(--t);font-family:inherit}
+    .lang button.on{background:var(--ink);color:var(--cream)}
+    .nav-cta{}
+    .menu-btn{display:none;background:rgba(53,52,46,.08);border:none;border-radius:12px;width:42px;height:42px;cursor:pointer;color:var(--ink)}
+
+    /* ── Hero ──────────────────────────────────────────────────────────────── */
+    .hero{padding-top:clamp(40px,7vw,80px)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+    .hero h1{font-size:clamp(40px,6.4vw,72px);margin:18px 0 0}
+    .hero h1 em{font-style:normal;color:var(--tan)}
+    .hero .sub{font-size:clamp(17px,2.1vw,20px);color:var(--muted);max-width:38ch;margin-top:22px}
+    .hero .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    .hero .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+    /* device mockup */
+    .device-wrap{display:flex;justify-content:center;perspective:1600px}
+    .device{width:300px;max-width:78vw;aspect-ratio:300/620;background:var(--ink-deep);border-radius:42px;padding:11px;
+      box-shadow:var(--sh-lg);transform:rotateY(-14deg) rotateX(5deg) rotate(1.5deg);transition:transform .8s var(--ease)}
+    .device:hover{transform:rotateY(-7deg) rotateX(3deg)}
+    [dir=rtl] .device{transform:rotateY(14deg) rotateX(5deg) rotate(-1.5deg)}
+    [dir=rtl] .device:hover{transform:rotateY(7deg) rotateX(3deg)}
+    .screen{width:100%;height:100%;border-radius:32px;background:var(--paper);overflow:hidden;position:relative;display:flex;flex-direction:column;padding:20px 16px;gap:14px}
+    .scr-hi{font-family:var(--display);font-size:21px;color:var(--ink-2)}
+    .scr-sub{font-size:11px;color:var(--muted);margin-top:-9px}
+    .scr-banner{background:linear-gradient(115deg,#403a44,#2c2b27 55%,#46402f);border-radius:16px;height:78px;position:relative;box-shadow:var(--sh);overflow:hidden}
+    .scr-tier{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%)}
+    .scr-tier .l{font-size:8px;letter-spacing:.22em;color:rgba(229,222,209,.55);font-weight:700}
+    .scr-tier .n{font-family:var(--display);font-size:42px;color:#E5DED1;line-height:.9}
+    .scr-covers{position:absolute;inset-inline-end:14px;top:-14px;display:flex}
+    .scr-cov{width:42px;height:60px;border-radius:7px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+    .scr-cov:nth-child(1){background:linear-gradient(150deg,#7d6a86,#2b2533);transform:rotate(-12deg) translateX(20px)}
+    .scr-cov:nth-child(2){background:linear-gradient(150deg,#6E6857,#2A2820);transform:rotate(-3deg) translateX(10px)}
+    .scr-cov:nth-child(3){background:linear-gradient(150deg,#9a6a4e,#2e2018);transform:rotate(7deg)}
+    .scr-flame{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px}
+    .scr-flame svg{width:46px;height:46px;animation:sway 5s var(--ease) infinite}
+    .scr-flame .fn{font-family:var(--display);font-size:24px;color:var(--ink-2)}
+    .scr-flame .fl{font-size:9px;color:var(--muted)}
+    .scr-heat{display:grid;grid-template-rows:repeat(5,9px);grid-auto-flow:column;grid-auto-columns:9px;gap:3px;justify-content:center;margin-top:2px}
+    .scr-heat i{border-radius:2px}
+    @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+    @media(prefers-reduced-motion:reduce){.scr-flame svg{animation:none}}
+
+    /* ── Features ──────────────────────────────────────────────────────────── */
+    .sec-head{max-width:620px;margin-bottom:48px}
+    .sec-head h2{font-size:clamp(30px,4.4vw,46px);margin-top:14px}
+    .sec-head p{color:var(--muted);font-size:18px;margin-top:16px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--card);border-radius:var(--r);padding:30px 28px;box-shadow:var(--sh-sm);
+      transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+    .card:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+    .card .ico{width:50px;height:50px;border-radius:14px;background:rgba(158,131,90,.15);color:var(--tan);display:grid;place-items:center;margin-bottom:20px}
+    .card .ico svg{width:25px;height:25px}
+    .card h3{font-size:23px;margin-bottom:9px}
+    .card p{color:var(--muted);font-size:15.5px}
+    .feature-lg .ico{background:var(--ink);color:var(--cream)}
+
+    /* ── Dark highlight band ───────────────────────────────────────────────── */
+    .band{background:var(--ink-2);color:var(--cream);border-radius:clamp(26px,4vw,40px);
+      margin-inline:auto;max-width:var(--maxw);padding:clamp(44px,6vw,72px);position:relative;overflow:hidden;box-shadow:var(--sh-lg)}
+    .band::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 100% 0,rgba(158,131,90,.28),transparent 55%);pointer-events:none}
+    [dir=rtl] .band::before{background:radial-gradient(80% 120% at 0 0,rgba(158,131,90,.28),transparent 55%)}
+    .band-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;position:relative}
+    .band h2{color:var(--cream);font-size:clamp(28px,4vw,44px)}
+    .band p{color:rgba(229,222,209,.74);font-size:18px;margin-top:18px}
+    .band .eyebrow{color:var(--gold)}
+    .band-modes{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+    .mode{background:rgba(229,222,209,.07);border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px;transition:background var(--t)}
+    .mode:hover{background:rgba(229,222,209,.12)}
+    .mode .mi{width:40px;height:40px;border-radius:11px;background:rgba(229,222,209,.1);display:grid;place-items:center;color:var(--cream);flex-shrink:0}
+    .mode b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--cream)}
+    .mode span{display:block;font-size:13.5px;color:rgba(229,222,209,.6)}
+
+    /* ── Pricing ───────────────────────────────────────────────────────────── */
+    .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:880px;margin-inline:auto}
+    .price{background:var(--card);border-radius:26px;padding:38px 34px;box-shadow:var(--sh-sm);position:relative;transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+    .price:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+    .price.feat{background:var(--ink-2);color:var(--cream);box-shadow:var(--sh-lg)}
+    .price .pname{font-family:var(--display);font-size:24px}
+    .price.feat .pname{color:var(--cream)}
+    .price .pamt{font-family:var(--display);font-size:46px;margin:10px 0 2px;color:var(--ink-2)}
+    .price.feat .pamt{color:var(--cream)}
+    .price .pamt small{font-size:16px;color:var(--muted)}
+    .price.feat .pamt small{color:rgba(229,222,209,.6)}
+    .price .pnote{font-size:14px;color:var(--muted);min-height:20px}
+    .price.feat .pnote{color:rgba(229,222,209,.66)}
+    .price .badge{position:absolute;inset-inline-end:22px;top:22px;background:var(--gold);color:#2A2820;font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+    .plist{list-style:none;margin:24px 0 28px;display:flex;flex-direction:column;gap:12px}
+    .plist li{display:flex;gap:11px;font-size:15px;align-items:flex-start}
+    .plist li svg{width:18px;height:18px;flex-shrink:0;margin-top:3px;color:var(--tan)}
+    .price.feat .plist li svg{color:var(--gold)}
+    .price .btn{width:100%;justify-content:center}
+    .price.feat .btn-primary{background:var(--cream);color:var(--ink-2)}
+
+    /* ── FAQ ───────────────────────────────────────────────────────────────── */
+    .faq{max-width:780px;margin-inline:auto}
+    .faq-item{background:var(--card);border-radius:18px;margin-bottom:12px;box-shadow:var(--sh-sm);overflow:hidden;transition:box-shadow var(--t)}
+    .faq-item.open{box-shadow:var(--sh)}
+    .faq-q{width:100%;text-align:start;background:none;border:none;cursor:pointer;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--display);font-size:18.5px;color:var(--ink-2)}
+    .faq-q .chev{flex-shrink:0;transition:transform var(--t) var(--ease);color:var(--tan)}
+    .faq-item.open .chev{transform:rotate(180deg)}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height var(--t) var(--ease)}
+    .faq-a div{padding:0 26px 24px;color:var(--muted);font-size:15.5px}
+
+    /* ── Download / waitlist ───────────────────────────────────────────────── */
+    .dl{background:var(--ink-2);color:var(--cream);border-radius:clamp(26px,4vw,40px);max-width:var(--maxw);margin-inline:auto;padding:clamp(48px,6vw,76px);text-align:center;position:relative;overflow:hidden;box-shadow:var(--sh-lg)}
+    .dl::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 120% at 50% -20%,rgba(201,161,74,.22),transparent 60%);pointer-events:none}
+    .dl h2{color:var(--cream);font-size:clamp(30px,4.6vw,48px);position:relative}
+    .dl p{color:rgba(229,222,209,.74);font-size:18px;margin-top:16px;max-width:48ch;margin-inline:auto;position:relative}
+    .platforms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;position:relative}
+    .plat{display:inline-flex;align-items:center;gap:10px;background:rgba(229,222,209,.1);color:var(--cream);padding:13px 22px;border-radius:14px;font-size:15px;transition:background var(--t),transform var(--t) var(--ease)}
+    .plat:hover{background:rgba(229,222,209,.18);transform:translateY(-3px)}
+    .plat.soon{opacity:.62;cursor:default}
+    .plat.soon:hover{transform:none;background:rgba(229,222,209,.1)}
+    .plat small{font-size:11px;opacity:.7;display:block;line-height:1}
+    .wait{display:flex;gap:10px;max-width:440px;margin:30px auto 0;position:relative;flex-wrap:wrap;justify-content:center}
+    .wait input{flex:1;min-width:200px;background:rgba(229,222,209,.1);border:none;border-radius:14px;padding:15px 18px;color:var(--cream);font-family:var(--body);font-size:15px;outline:none;transition:background var(--t)}
+    .wait input::placeholder{color:rgba(229,222,209,.5)}
+    .wait input:focus{background:rgba(229,222,209,.16)}
+    .wait .btn-primary{background:var(--gold);color:#2A2820}
+
+    /* ── Footer ────────────────────────────────────────────────────────────── */
+    footer{padding:54px 0 46px}
+    .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+    .foot .brand{font-size:20px}
+    .foot-links{display:flex;gap:24px;flex-wrap:wrap}
+    .foot-links a{font-size:14.5px;color:var(--muted);transition:color var(--t)}
+    .foot-links a:hover{color:var(--ink)}
+    .copy{font-size:13.5px;color:var(--faint);margin-top:26px}
+
+    /* ── Reveal animation ──────────────────────────────────────────────────── */
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .reveal.in{opacity:1;transform:none}
+    .reveal.d1{transition-delay:.07s}.reveal.d2{transition-delay:.14s}.reveal.d3{transition-delay:.21s}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+    /* ── Responsive ────────────────────────────────────────────────────────── */
+    @media(max-width:920px){
+      .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}
+      .hero .sub{margin-inline:auto}
+      .hero .cta-row,.hero .trust{justify-content:center}
+      .band-grid{grid-template-columns:1fr;gap:32px}
+      .features{grid-template-columns:1fr 1fr}
+      .nav-links{display:none}
+    }
+    @media(max-width:620px){
+      .features,.price-grid{grid-template-columns:1fr}
+      .nav-cta{display:none}
+      .sec-head p{font-size:16px}
+      .device{transform:rotateY(-8deg) rotate(1deg)}
+    }
+  </style>
+</head>
+<body>
+  <!-- ── Nav ───────────────────────────────────────────────────────────────── -->
+  <header class="nav" id="nav">
+    <div class="container nav-in">
+      <a class="brand" href="#top"><span class="mark">O</span><span>Orva</span></a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#reading" data-i18n="nav.reading">Reading</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="tablist" aria-label="Language">
+          <button id="lang-en" class="on" onclick="setLang('en')">EN</button>
+          <button id="lang-ar" onclick="setLang('ar')">ع</button>
+        </div>
+        <a href="#download" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.cta">Get Orva</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ── Hero ────────────────────────────────────────────────────────────── -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow reveal" data-i18n="hero.eyebrow">Local-first · Private · Bilingual</span>
+          <h1 class="reveal d1" data-i18n-html="hero.title">A calm home for everything you <em>read</em> and <em>write</em>.</h1>
+          <p class="sub reveal d2" data-i18n="hero.sub">Orva gathers your books, notes, tasks, and ideas into one quiet, paper-warm space — fully on your device, and beautiful in Arabic and English.</p>
+          <div class="cta-row reveal d2">
+            <a href="#download" class="btn btn-primary" data-i18n="hero.cta1">Download for desktop</a>
+            <a href="#download" class="btn btn-ghost" data-i18n="hero.cta2">Join the waitlist</a>
+          </div>
+          <div class="trust reveal d3">
+            <span class="tag" data-i18n="hero.t1">✦ No account needed</span>
+            <span class="tag" data-i18n="hero.t2">✦ Works offline</span>
+            <span class="tag" data-i18n="hero.t3">✦ Free forever</span>
+          </div>
+        </div>
+        <div class="device-wrap reveal d2">
+          <div class="device">
+            <div class="screen">
+              <div>
+                <div class="scr-hi" data-i18n="hero.mockHi">Welcome</div>
+                <div class="scr-sub" data-i18n="hero.mockSub">Track your writing progress.</div>
+              </div>
+              <div class="scr-banner">
+                <div class="scr-tier"><div class="l">TIER</div><div class="n">7</div></div>
+                <div class="scr-covers"><div class="scr-cov"></div><div class="scr-cov"></div><div class="scr-cov"></div></div>
+              </div>
+              <div class="scr-flame">
+                <svg viewBox="0 0 24 24"><defs><linearGradient id="hf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#35342E"/><stop offset="1" stop-color="#E5DED1"/></linearGradient></defs><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" fill="url(#hf)" stroke="url(#hf)" stroke-width=".6" stroke-linejoin="round"/></svg>
+                <div class="fn">21</div>
+                <div class="fl" data-i18n="hero.mockStreak">day streak</div>
+              </div>
+              <div class="scr-heat" id="scrHeat"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Features ────────────────────────────────────────────────────────── -->
+    <section id="features" class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow" data-i18n="feat.eyebrow">One quiet suite</span>
+        <h2 data-i18n="feat.title">Everything you keep, in one place.</h2>
+        <p data-i18n="feat.sub">Reading, writing, planning — woven together with the same calm, paper-warm craft, on your device.</p>
+      </div>
+      <div class="features">
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3 data-i18n="feat.notes.t">Notes that connect</h3>
+          <p data-i18n="feat.notes.d">A rich editor with backlinks, tags, images, and cover art. Your thinking, woven together — and yours alone.</p>
+        </div>
+        <div class="card reveal d1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7Z"/></svg></div>
+          <h3 data-i18n="feat.read.t">A real reader</h3>
+          <p data-i18n="feat.read.d">A native EPUB &amp; PDF reader with a true page-curl, three reading modes, bookmarks, and highlights.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+          <h3 data-i18n="feat.lib.t">Your library</h3>
+          <p data-i18n="feat.lib.d">Shelves of books with covers and reading progress, all at a glance — and a place for every bookmark.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div>
+          <h3 data-i18n="feat.plan.t">Plan your day</h3>
+          <p data-i18n="feat.plan.d">Tasks, a board, a calendar, an infinite canvas, a focus timer, and a journal — your whole day, one place.</p>
+        </div>
+        <div class="card reveal d1 feature-lg">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
+          <h3 data-i18n="feat.priv.t">Local-first &amp; private</h3>
+          <p data-i18n="feat.priv.d">Everything lives on your device in an open database. No accounts. No tracking. Yours, offline, forever.</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+          <h3 data-i18n="feat.flow.t">Stay in flow</h3>
+          <p data-i18n="feat.flow.d">Gentle motivation — writing streaks, tiers, and an activity heatmap that quietly keeps you going.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Reading band (dark) ─────────────────────────────────────────────── -->
+    <section id="reading">
+      <div class="band">
+        <div class="band-grid">
+          <div class="reveal">
+            <span class="eyebrow" data-i18n="read.eyebrow">The reader</span>
+            <h2 data-i18n="read.title">Reading that feels like paper.</h2>
+            <p data-i18n="read.sub">A renderer built from scratch — with a genuine WebGL page-curl, RTL-first Arabic typography, themes, and three ways to turn a page. Your books, the way they should feel.</p>
+          </div>
+          <div class="band-modes reveal d1">
+            <div class="mode"><div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div><b data-i18n="read.m1t">Fold (طيّ)</b><span data-i18n="read.m1d">A realistic page-curl in real time.</span></div></div>
+            <div class="mode"><div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div><b data-i18n="read.m2t">Slide</b><span data-i18n="read.m2d">A smooth, finger-following swipe.</span></div></div>
+            <div class="mode"><div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></div><div><b data-i18n="read.m3t">Scroll</b><span data-i18n="read.m3d">Continuous vertical reading.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Pricing ─────────────────────────────────────────────────────────── -->
+    <section id="pricing" class="container">
+      <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
+        <span class="eyebrow" data-i18n="price.eyebrow">Simple &amp; fair</span>
+        <h2 data-i18n="price.title">Free forever. Sync when you want it.</h2>
+        <p data-i18n="price.sub" style="margin-inline:auto">Every local feature is free, for good. Add an optional plan only if you want sync, backup, and social.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price reveal">
+          <div class="pname" data-i18n="price.free.name">Free</div>
+          <div class="pamt">$0</div>
+          <div class="pnote" data-i18n="price.free.note">Everything, on your device.</div>
+          <ul class="plist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.free.1">Notes, library, tasks, calendar, canvas &amp; focus</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.free.2">The full EPUB &amp; PDF reader with page-curl</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.free.3">Streaks, tiers &amp; the activity heatmap</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.free.4">Fully bilingual (Arabic &amp; English), offline</span></li>
+          </ul>
+          <a href="#download" class="btn btn-primary" data-i18n="price.free.cta">Download free</a>
+        </div>
+        <div class="price feat reveal d1">
+          <span class="badge" data-i18n="price.plus.badge">Optional</span>
+          <div class="pname" data-i18n="price.plus.name">Orva Plus</div>
+          <div class="pamt">$5<small data-i18n="price.plus.per"> / month</small></div>
+          <div class="pnote" data-i18n="price.plus.note">or $50 / year · $100 lifetime</div>
+          <ul class="plist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.plus.1">Everything in Free</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.plus.2">End-to-end encrypted sync across devices</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.plus.3">Automatic cloud backup</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="price.plus.4">Sharing, social &amp; early features</span></li>
+          </ul>
+          <a href="#download" class="btn btn-primary" data-i18n="price.plus.cta">Join the waitlist</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ─────────────────────────────────────────────────────────────── -->
+    <section id="faq" class="container">
+      <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
+        <span class="eyebrow" data-i18n="faq.eyebrow">Good to know</span>
+        <h2 data-i18n="faq.title">Questions, answered.</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </section>
+
+    <!-- ── Download / waitlist ─────────────────────────────────────────────── -->
+    <section id="download">
+      <div class="container">
+        <div class="dl reveal">
+          <h2 data-i18n="dl.title">Make a calmer space for your mind.</h2>
+          <p data-i18n="dl.sub">Orva is available on desktop today, with iOS and Android on the way. Download it, or join the waitlist for mobile.</p>
+          <div class="platforms">
+            <a class="plat" href="https://github.com/davincisd/orva-app/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.3z"/></svg><span data-i18n="dl.win">Windows</span></a>
+            <a class="plat" href="https://github.com/davincisd/orva-app/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/></svg><span data-i18n="dl.mac">macOS</span></a>
+            <a class="plat" href="https://github.com/davincisd/orva-app/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg><span data-i18n="dl.linux">Linux</span></a>
+            <span class="plat soon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="2" width="12" height="20" rx="3"/></svg><span data-i18n="dl.ios">iOS<small data-i18n="dl.soon">soon</small></span></span>
+            <span class="plat soon"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="2" width="12" height="20" rx="3"/></svg><span data-i18n="dl.android">Android<small data-i18n="dl.soon">soon</small></span></span>
+          </div>
+          <form class="wait" id="waitForm">
+            <input type="email" required id="waitEmail" placeholder="you@example.com" data-i18n-attr="placeholder|dl.placeholder" />
+            <button type="submit" class="btn btn-primary" data-i18n="dl.notify">Notify me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────────────-->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <a class="brand" href="#top"><span class="mark">O</span><span>Orva</span></a>
+        <div class="foot-links">
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#reading" data-i18n="nav.reading">Reading</a>
+          <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+          <a href="https://github.com/davincisd/orva-app" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <p class="copy" data-i18n="foot.copy">© 2026 Orva · Your calm space for books, notes, and days · Made for the Arabic world.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Bilingual content ───────────────────────────────────────────────── */
+    const I18N = {
+      en:{
+        "nav.features":"Features","nav.reading":"Reading","nav.pricing":"Pricing","nav.faq":"FAQ","nav.cta":"Get Orva",
+        "hero.eyebrow":"Local-first · Private · Bilingual",
+        "hero.title":"A calm home for everything you <em>read</em> and <em>write</em>.",
+        "hero.sub":"Orva gathers your books, notes, tasks, and ideas into one quiet, paper-warm space — fully on your device, and beautiful in Arabic and English.",
+        "hero.cta1":"Download for desktop","hero.cta2":"Join the waitlist",
+        "hero.t1":"✦ No account needed","hero.t2":"✦ Works offline","hero.t3":"✦ Free forever",
+        "hero.mockHi":"Welcome","hero.mockSub":"Track your writing progress.","hero.mockStreak":"day streak",
+        "feat.eyebrow":"One quiet suite","feat.title":"Everything you keep, in one place.","feat.sub":"Reading, writing, planning — woven together with the same calm, paper-warm craft, on your device.",
+        "feat.notes.t":"Notes that connect","feat.notes.d":"A rich editor with backlinks, tags, images, and cover art. Your thinking, woven together — and yours alone.",
+        "feat.read.t":"A real reader","feat.read.d":"A native EPUB & PDF reader with a true page-curl, three reading modes, bookmarks, and highlights.",
+        "feat.lib.t":"Your library","feat.lib.d":"Shelves of books with covers and reading progress, all at a glance — and a place for every bookmark.",
+        "feat.plan.t":"Plan your day","feat.plan.d":"Tasks, a board, a calendar, an infinite canvas, a focus timer, and a journal — your whole day, one place.",
+        "feat.priv.t":"Local-first & private","feat.priv.d":"Everything lives on your device in an open database. No accounts. No tracking. Yours, offline, forever.",
+        "feat.flow.t":"Stay in flow","feat.flow.d":"Gentle motivation — writing streaks, tiers, and an activity heatmap that quietly keeps you going.",
+        "read.eyebrow":"The reader","read.title":"Reading that feels like paper.","read.sub":"A renderer built from scratch — with a genuine WebGL page-curl, RTL-first Arabic typography, themes, and three ways to turn a page. Your books, the way they should feel.",
+        "read.m1t":"Fold (طيّ)","read.m1d":"A realistic page-curl in real time.","read.m2t":"Slide","read.m2d":"A smooth, finger-following swipe.","read.m3t":"Scroll","read.m3d":"Continuous vertical reading.",
+        "price.eyebrow":"Simple & fair","price.title":"Free forever. Sync when you want it.","price.sub":"Every local feature is free, for good. Add an optional plan only if you want sync, backup, and social.",
+        "price.free.name":"Free","price.free.note":"Everything, on your device.","price.free.1":"Notes, library, tasks, calendar, canvas & focus","price.free.2":"The full EPUB & PDF reader with page-curl","price.free.3":"Streaks, tiers & the activity heatmap","price.free.4":"Fully bilingual (Arabic & English), offline","price.free.cta":"Download free",
+        "price.plus.badge":"Optional","price.plus.name":"Orva Plus","price.plus.per":" / month","price.plus.note":"or $50 / year · $100 lifetime","price.plus.1":"Everything in Free","price.plus.2":"End-to-end encrypted sync across devices","price.plus.3":"Automatic cloud backup","price.plus.4":"Sharing, social & early features","price.plus.cta":"Join the waitlist",
+        "faq.eyebrow":"Good to know","faq.title":"Questions, answered.",
+        "dl.title":"Make a calmer space for your mind.","dl.sub":"Orva is available on desktop today, with iOS and Android on the way. Download it, or join the waitlist for mobile.",
+        "dl.win":"Windows","dl.mac":"macOS","dl.linux":"Linux","dl.ios":"iOS","dl.android":"Android","dl.soon":"soon","dl.placeholder":"you@example.com","dl.notify":"Notify me",
+        "foot.copy":"© 2026 Orva · Your calm space for books, notes, and days · Made for the Arabic world."
+      },
+      ar:{
+        "nav.features":"المزايا","nav.reading":"القراءة","nav.pricing":"الأسعار","nav.faq":"الأسئلة","nav.cta":"احصل على أورفا",
+        "hero.eyebrow":"محلّي أوّلاً · خاص · ثنائي اللغة",
+        "hero.title":"مساحةٌ هادئة لكلِّ ما <em>تقرأ</em> و<em>تكتب</em>.",
+        "hero.sub":"يجمع أورفا كتبك وملاحظاتك ومهامك وأفكارك في فضاءٍ واحدٍ دافئٍ كالورق — على جهازك بالكامل، وأنيقٌ بالعربية والإنجليزية.",
+        "hero.cta1":"حمّله للحاسوب","hero.cta2":"انضمّ لقائمة الانتظار",
+        "hero.t1":"✦ دون حساب","hero.t2":"✦ يعمل دون اتصال","hero.t3":"✦ مجّاني للأبد",
+        "hero.mockHi":"مرحبًا","hero.mockSub":"تابِع تقدّمك في الكتابة.","hero.mockStreak":"يوم متتالٍ",
+        "feat.eyebrow":"جناحٌ واحدٌ هادئ","feat.title":"كلُّ ما تحتفظ به، في مكانٍ واحد.","feat.sub":"قراءةٌ وكتابةٌ وتنظيم — منسوجةٌ بالحرفة الورقيّة الهادئة ذاتها، على جهازك.",
+        "feat.notes.t":"ملاحظاتٌ مترابطة","feat.notes.d":"محرّرٌ غنيّ مع روابط خلفيّة ووسوم وصور وأغلفة. أفكارك منسوجةٌ معًا — ولك وحدك.",
+        "feat.read.t":"قارئٌ أصيل","feat.read.d":"قارئ EPUB وPDF أصيل مع طيّ صفحاتٍ حقيقيّ، وثلاثة أنماط قراءة، وفواصل وتظليلات.",
+        "feat.lib.t":"مكتبتك","feat.lib.d":"رفوفٌ من الكتب بالأغلفة وتقدّم القراءة، في لمحة — ومكانٌ لكلِّ فاصل.",
+        "feat.plan.t":"نظّم يومك","feat.plan.d":"مهامٌ ولوحةٌ وتقويمٌ ولوحةٌ لا نهائيّة ومؤقّت تركيزٍ ويوميّات — يومك كلّه في مكان.",
+        "feat.priv.t":"محلّيٌّ وخاص","feat.priv.d":"كلُّ شيءٍ على جهازك في قاعدة بياناتٍ مفتوحة. دون حسابات. دون تتبّع. ملكُك، دون اتصال، إلى الأبد.",
+        "feat.flow.t":"ابقَ في تدفّقك","feat.flow.d":"تحفيزٌ لطيف — سلاسل كتابة، ومستويات، وخريطة نشاطٍ تُبقيك ماضيًا بهدوء.",
+        "read.eyebrow":"القارئ","read.title":"قراءةٌ تُشبه الورق.","read.sub":"محرّكُ عرضٍ بُني من الصفر — بطيّ صفحاتٍ حقيقيّ عبر WebGL، وطباعةٍ عربيّةٍ من اليمين أوّلاً، وسماتٍ، وثلاث طرقٍ لتقليب الصفحة. كتبك، كما ينبغي أن تكون.",
+        "read.m1t":"طيّ","read.m1d":"طيُّ صفحاتٍ واقعيٌّ لحظيّ.","read.m2t":"انزلاق","read.m2d":"سحبٌ سلسٌ يتبع إصبعك.","read.m3t":"تمرير","read.m3d":"قراءةٌ رأسيّةٌ متّصلة.",
+        "price.eyebrow":"بسيطٌ وعادل","price.title":"مجّانيٌّ للأبد. والمزامنة حين تشاء.","price.sub":"كلُّ ميزةٍ محلّيّةٍ مجّانيّة، إلى الأبد. أضِف خطّةً اختياريّةً فقط إن أردت المزامنة والنسخ الاحتياطيّ والمشاركة.",
+        "price.free.name":"مجّاني","price.free.note":"كلُّ شيء، على جهازك.","price.free.1":"ملاحظات ومكتبة ومهام وتقويم ولوحة وتركيز","price.free.2":"قارئ EPUB وPDF الكامل مع طيّ الصفحات","price.free.3":"السلاسل والمستويات وخريطة النشاط","price.free.4":"ثنائيٌّ بالكامل (عربي وإنجليزي)، دون اتصال","price.free.cta":"حمّله مجّانًا",
+        "price.plus.badge":"اختياري","price.plus.name":"أورفا بلَس","price.plus.per":" / شهريًّا","price.plus.note":"أو ٥٠$ سنويًّا · ١٠٠$ مدى الحياة","price.plus.1":"كلُّ ما في المجّاني","price.plus.2":"مزامنةٌ مشفّرةٌ طرفًا لطرف عبر أجهزتك","price.plus.3":"نسخٌ احتياطيٌّ سحابيٌّ تلقائيّ","price.plus.4":"مشاركةٌ وتواصلٌ ومزايا مبكّرة","price.plus.cta":"انضمّ لقائمة الانتظار",
+        "faq.eyebrow":"معلوماتٌ مفيدة","faq.title":"أسئلةٌ، أُجيبت.",
+        "dl.title":"اصنَع مساحةً أهدأ لذهنك.","dl.sub":"أورفا متاحٌ على الحاسوب اليوم، وiOS وAndroid في الطريق. حمّله، أو انضمّ لقائمة انتظار النسخة المحمولة.",
+        "dl.win":"ويندوز","dl.mac":"ماك","dl.linux":"لينكس","dl.ios":"آي‌أو‌إس","dl.android":"أندرويد","dl.soon":"قريبًا","dl.placeholder":"you@example.com","dl.notify":"أبلِغني",
+        "foot.copy":"© ٢٠٢٦ أورفا · مساحتك الهادئة للكتب والملاحظات والأيّام · صُنع للعالم العربيّ."
+      }
+    };
+    const FAQ = {
+      en:[
+        ["Is Orva really free?","Yes — forever. Every local feature is free, with no account required. An optional Orva Plus subscription only adds sync, backup, and social features for people who want them."],
+        ["Is my data private?","Completely. Everything is stored locally on your device in an open database. Nothing is uploaded or tracked. Your notes and books never leave your machine unless you choose to turn on sync."],
+        ["Which platforms are supported?","Desktop today — Windows, macOS, and Linux. Native iOS and Android apps are in active development."],
+        ["When is the mobile app out?","Soon. The mobile app is well underway — join the waitlist and you'll be the first to know when it ships."],
+        ["How does sync work?","Sync is optional and part of Orva Plus. It's end-to-end encrypted, and your local data always stays the source of truth — so you stay in control."],
+        ["Does it support Arabic?","Arabic-first. Orva is fully right-to-left with elegant Arabic typography (29LT Makina + IBM Plex Sans Arabic), and works just as beautifully in English."]
+      ],
+      ar:[
+        ["هل أورفا مجّانيّ فعلًا؟","نعم — إلى الأبد. كلُّ ميزةٍ محلّيّةٍ مجّانيّةٌ دون أيِّ حساب. واشتراك «أورفا بلَس» الاختياريّ يضيف فقط المزامنة والنسخ الاحتياطيّ والمشاركة لمن يرغب بها."],
+        ["هل بياناتي خاصّة؟","تمامًا. كلُّ شيءٍ محفوظٌ محلّيًّا على جهازك في قاعدة بياناتٍ مفتوحة. لا شيء يُرفَع أو يُتعقَّب. لا تغادر ملاحظاتك وكتبك جهازك إلّا إن اخترت تفعيل المزامنة."],
+        ["ما المنصّات المدعومة؟","الحاسوب اليوم — ويندوز وماك ولينكس. وتطبيقا iOS وAndroid قيد التطوير النشِط."],
+        ["متى يصدر تطبيق الهاتف؟","قريبًا. تطبيق الهاتف في مرحلةٍ متقدّمة — انضمّ لقائمة الانتظار لتكون أوّل من يعرف عند الإطلاق."],
+        ["كيف تعمل المزامنة؟","المزامنة اختياريّةٌ وجزءٌ من «أورفا بلَس». إنها مشفّرةٌ طرفًا لطرف، وتبقى بياناتك المحلّيّة هي المصدر الموثوق دائمًا — فتبقى أنت المتحكّم."],
+        ["هل يدعم العربية؟","العربيّة أوّلاً. أورفا من اليمين إلى اليسار بالكامل بطباعةٍ عربيّةٍ أنيقة (29LT Makina + IBM Plex Sans Arabic)، ويعمل بالأناقة ذاتها بالإنجليزيّة."]
+      ]
+    };
+
+    let lang = localStorage.getItem("orva_lang") || ((navigator.language||"").startsWith("ar") ? "ar" : "en");
+
+    function applyI18n(){
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.getAttribute("data-i18n"); if(dict[k]!=null) el.textContent=dict[k]; });
+      document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const k=el.getAttribute("data-i18n-html"); if(dict[k]!=null) el.innerHTML=dict[k]; });
+      document.querySelectorAll("[data-i18n-attr]").forEach(el=>{ const [attr,k]=el.getAttribute("data-i18n-attr").split("|"); if(dict[k]!=null) el.setAttribute(attr,dict[k]); });
+      buildFaq();
+    }
+    function setLang(l){
+      lang=l; localStorage.setItem("orva_lang",l);
+      document.documentElement.lang=l; document.documentElement.dir = l==="ar"?"rtl":"ltr";
+      document.getElementById("lang-en").classList.toggle("on",l==="en");
+      document.getElementById("lang-ar").classList.toggle("on",l==="ar");
+      applyI18n();
+    }
+    function buildFaq(){
+      const list=document.getElementById("faqList"); if(!list) return;
+      list.innerHTML="";
+      FAQ[lang].forEach(([q,a],i)=>{
+        const item=document.createElement("div"); item.className="faq-item reveal in";
+        item.innerHTML='<button class="faq-q"><span>'+q+'</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-a"><div>'+a+'</div></div>';
+        const btn=item.querySelector(".faq-q"), ans=item.querySelector(".faq-a");
+        btn.addEventListener("click",()=>{
+          const open=item.classList.contains("open");
+          document.querySelectorAll(".faq-item.open").forEach(o=>{o.classList.remove("open");o.querySelector(".faq-a").style.maxHeight="0";});
+          if(!open){ item.classList.add("open"); ans.style.maxHeight=ans.scrollHeight+"px"; }
+        });
+        list.appendChild(item);
+      });
+    }
+
+    /* scroll reveal */
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+    /* nav shadow on scroll */
+    const nav=document.getElementById("nav");
+    const onScroll=()=>nav.classList.toggle("scrolled",window.scrollY>12);
+    window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+    /* mock heatmap */
+    (function(){const h=document.getElementById("scrHeat");if(!h)return;const lv=[.07,.07,.3,.5,.75,1];for(let i=0;i<5*12;i++){const c=document.createElement("i");const a=lv[Math.floor(Math.random()*lv.length)];c.style.background="rgba(53,52,46,"+a+")";h.appendChild(c);} })();
+
+    /* waitlist (placeholder → mailto; wire to a real backend later) */
+    document.getElementById("waitForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      const email=document.getElementById("waitEmail").value;
+      window.location.href="mailto:hello@orva.app?subject=Orva%20waitlist&body="+encodeURIComponent("Please add me to the Orva waitlist: "+email);
+    });
+
+    /* init */
+    setLang(lang);
+  </script>
+</body>
+</html>
